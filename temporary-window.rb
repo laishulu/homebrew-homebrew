@@ -6,10 +6,10 @@ class TemporaryWindow < Formula
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/laishulu/macism/releases/download/v#{version}/TemporaryWindow-arm64.zip"
-      sha256 "dbdd00fb9c674f19e42d4b0a3970f66169feaad19a7b4b2ce5ec71f6b2b6a48e"
+      sha256 "d1fc2b5d1826ddd8a72c4a50f01e75b5e930e620885200eea11b1b1cbe778d1e"
     else
       url "https://github.com/laishulu/macism/releases/download/v#{version}/TemporaryWindow-x86_64.zip"
-      sha256 "96cd49373dda0304ce876b36216f371243e5946287ad680a2ea1b08215d60fe2"
+      sha256 "234bcaab6c1a850bdcb5362d212dc05db63ed281393a886f2d85a7528d8a9b1f"
     end
   end
 
