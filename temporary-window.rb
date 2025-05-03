@@ -16,12 +16,20 @@ class TemporaryWindow < Formula
   depends_on "macism" # Declare dependency on macism formula
 
   def install
-    # Extract the zip file and install the app to the Applications folder
+    # Extract the zip file and install the app to the Homebrew prefix
     if OS.mac?
       system "unzip", "-q", cached_download, "-d", buildpath
       prefix.install "TemporaryWindow.app"
-      # Create a symlink to the Applications folder (optional, for user convenience)
+      # Create a symlink to the Applications folder within the prefix (optional, for consistency)
       (prefix/"Applications").install_symlink prefix/"TemporaryWindow.app"
+      # Attempt to create a symlink in the system-wide /Applications folder
+      # This may require sudo permissions or user intervention if /Applications is not writable
+      begin
+        (Pathname.new("/Applications")).install_symlink prefix/"TemporaryWindow.app" unless (Pathname.new("/Applications/TemporaryWindow.app")).exist?
+      rescue Errno::EACCES
+        # If permission is denied, inform the user via caveats
+        puts "Warning: Could not create symlink in /Applications due to permission issues."
+      end
     end
   end
 
@@ -30,9 +38,13 @@ class TemporaryWindow < Formula
       TemporaryWindow.app has been installed to:
         #{prefix}/TemporaryWindow.app
 
-      You can also find it in your Applications folder as a symlink.
-      To launch it, use:
+      A symlink has been attempted in /Applications. If it failed due to permissions,
+      you can manually create a symlink with:
+        sudo ln -sf #{prefix}/TemporaryWindow.app /Applications/TemporaryWindow.app
+
+      To launch the app, use:
         open #{prefix}/TemporaryWindow.app
+      or double-click TemporaryWindow.app in /Applications if the symlink was created.
     EOS
   end
 
