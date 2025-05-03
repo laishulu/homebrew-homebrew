@@ -1,7 +1,7 @@
 class Macism < Formula
   desc "macOS Input Source Manager"
   homepage "https://github.com/laishulu/macism"
-  version "3.0.0"
+  version "3.0.1"
   license "MIT" # Replace with the actual license from the repository if available
 
   if OS.mac?

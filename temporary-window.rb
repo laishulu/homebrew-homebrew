@@ -1,15 +1,15 @@
 class TemporaryWindow < Formula
   desc "Temporary Window for macOS Input Source Management"
   homepage "https://github.com/laishulu/macism"
-  version "3.0.0"
+  version "3.0.1"
 
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/laishulu/macism/releases/download/v#{version}/TemporaryWindow-arm64.zip"
-      sha256 "fc9c105a28fb47b3639790b2d3b3ad0e752f10be10a36e874e745baee0195b6e"
+      sha256 "bb35ea596365db315cff3a98a29a496dc7afb8dc02029a68ac6c316eea58e8c5"
     else
       url "https://github.com/laishulu/macism/releases/download/v#{version}/TemporaryWindow-x86_64.zip"
-      sha256 "b9103d59afe73ce3708cc6c9b54a7a1bda51cec3317ae8da1c361f020f848b05"
+      sha256 "2a9e785ad2e567d8c54c602bf7f343e962ad3b6b0eb691a8dc4393fbac575f00"
     end
   end
 
