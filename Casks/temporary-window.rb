@@ -1,14 +1,14 @@
 cask "temporary-window" do
-  version "3.0.5"
+  version "3.0.6"
 
   on_arm do
     url "https://github.com/laishulu/macism/releases/download/v#{version}/TemporaryWindow-arm64.zip"
-    sha256 "cfd9b158d30bdd03ea02186c0539d41222806c1f3823b556e14d9bb94af0a795"
+    sha256 "ee4aef934309a11125d898d1108f88dea4100c44058b0c4db9af91c3e00c11b5"
   end
 
   on_intel do
     url "https://github.com/laishulu/macism/releases/download/v#{version}/TemporaryWindow-x86_64.zip"
-    sha256 "5b93864dc1a25b7eab21a4d9663e13bbae162979664f0e5550b498c4dfa75d61"
+    sha256 "227fe4c8da348075652146d78d0ed894d6869720a3c2244587b7a45de09ce611"
   end
 
   name "TemporaryWindow"
