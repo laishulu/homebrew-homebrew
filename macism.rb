@@ -7,10 +7,10 @@ class Macism < Formula
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/laishulu/macism/releases/download/v#{version}/macism-arm64"
-      sha256 "069f8a647fef5d9c7dcf94dcd2be2f5f9054db319fd285be9d47a1d3b9a6b833"
+      sha256 "54c64df55b796626c0183a3e29f10adedc02674ed1666c3176b5f5077a3a3a76"
     else
       url "https://github.com/laishulu/macism/releases/download/v#{version}/macism-x86_64"
-      sha256 "ac10cf06975a0536a2414beed18435ee6c59df129a2b495e2416bb038ac63b86"
+      sha256 "4697c9bd38d029b45b1daddf049773e0748b0e586993e63ac550e97b1d9cbd52"
     end
   end
 
