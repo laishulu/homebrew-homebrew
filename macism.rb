@@ -1,16 +1,16 @@
 class Macism < Formula
   desc "macOS Input Source Manager"
   homepage "https://github.com/laishulu/macism"
-  version "3.1.0"
+  version "3.1.1"
   license "MIT" # Replace with the actual license from the repository if available
 
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/laishulu/macism/releases/download/v#{version}/macism-arm64"
-      sha256 "df93853b44e48a0c5e7f564a28c890b0cd0dc75daa71ce828cd9cb856a026933"
+      sha256 "5af127dd9c5857bbd63b894d31a2eb96c9ce69cf6d218f17f992ae45d42eddea"
     else
       url "https://github.com/laishulu/macism/releases/download/v#{version}/macism-x86_64"
-      sha256 "6fa873b1dc9445e0fc107d99d3603948eea746e282d45f274434085a5e1bd433"
+      sha256 "3d4d178126b7fa62d83c1aedb67644cab7e3a1e0ee452484ceed74649c8cc28a"
     end
   end
 
