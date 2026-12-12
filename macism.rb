@@ -1,16 +1,16 @@
 class Macism < Formula
   desc "macOS Input Source Manager"
   homepage "https://github.com/laishulu/macism"
-  version "3.1.1"
+  version "4.0.0"
   license "MIT" # Replace with the actual license from the repository if available
 
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/laishulu/macism/releases/download/v#{version}/macism-arm64"
-      sha256 "5af127dd9c5857bbd63b894d31a2eb96c9ce69cf6d218f17f992ae45d42eddea"
+      sha256 "36f367a206ce475840afed51fba0f9d286871cbb88cd2299f21801776bbf788b"
     else
       url "https://github.com/laishulu/macism/releases/download/v#{version}/macism-x86_64"
-      sha256 "3d4d178126b7fa62d83c1aedb67644cab7e3a1e0ee452484ceed74649c8cc28a"
+      sha256 "b3a7dabc4ba49a51beab999d9ee8cc10bdeb3e0c5978a9cf917dd15a8e9147b5"
     end
   end
 
@@ -34,7 +34,6 @@ class Macism < Formula
   end
 
   test do
-    # Test that macism binary runs and outputs something meaningful (e.g., help or version)
-    assert_match(/macism/, shell_output("#{bin}/macism 2>&1", 0))
+    assert_equal "v#{version}", shell_output("#{bin}/macism --version").strip
   end
 end
